@@ -229,3 +229,287 @@
 
     .card h2 span.num {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin: 1.1rem 0 0.45rem;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0.5rem 0 0.95rem 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .notice {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      margin-top: 0.75rem;
+    }
+
+    .var {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    @media print {
+      .topbar, .config-panel {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .card, .hero {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">hrsource</span>
+      <span>Política de Privacidad</span>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="toggleConfig()">Editar datos</button>
+      <button type="button" onclick="copyPolicy()">Copiar texto</button>
+      <button type="button" onclick="toggleTheme()">Tema claro/oscuro</button>
+      <button type="button" class="primary" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="container" id="policy-content">
+
+    <section class="config-panel" id="config-panel">
+      <h2>Personalizar datos del desarrollador</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre del desarrollador (Google Play)</label>
+          <input type="text" id="in-dev" value="hrsource" oninput="updateFields()" />
+        </div>
+        <div class="field">
+          <label>Titular / Responsable legal</label>
+          <input type="text" id="in-owner" value="hrsource (José Manuel Reyes)" oninput="updateFields()" />
+        </div>
+        <div class="field">
+          <label>Correo electrónico de contacto</label>
+          <input type="email" id="in-email" value="privacidad@hrsource.es" oninput="updateFields()" />
+        </div>
+        <div class="field">
+          <label>Ubicación / Jurisdicción</label>
+          <input type="text" id="in-loc" value="Málaga, España" oninput="updateFields()" />
+        </div>
+        <div class="field">
+          <label>Aplicaciones incluidas (separadas por coma)</label>
+          <input type="text" id="in-apps" value="cerca10, Todas las aplicaciones de hrsource en Google Play" oninput="updateFields()" />
+        </div>
+        <div class="field">
+          <label>Última actualización</label>
+          <input type="text" id="in-date" value="13 de diciembre de 2026" oninput="updateFields()" />
+        </div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <h1>Política de Privacidad de <span class="var" data-bind="dev">hrsource</span></h1>
+      <p>
+        La presente Política de Privacidad regula el tratamiento de los datos personales y técnicos derivados del uso de las aplicaciones móviles desarrolladas y publicadas por <strong class="var" data-bind="dev">hrsource</strong> en Google Play, incluyendo <strong>cerca10</strong> y el resto de aplicaciones disponibles bajo nuestra cuenta de desarrollador.
+      </p>
+      <div class="pill-apps" id="apps-badges">
+        <span class="pill">cerca10</span>
+        <span class="pill">Todas las aplicaciones de hrsource en Google Play</span>
+      </div>
+      <div class="meta">
+        <span><strong>Responsable:</strong> <span class="var" data-bind="owner">hrsource (José Manuel Reyes)</span></span>
+        <span><strong>Contacto:</strong> <span class="var" data-bind="email">privacidad@hrsource.es</span></span>
+        <span><strong>Actualización:</strong> <span class="var" data-bind="date">13 de diciembre de 2026</span></span>
+      </div>
+    </section>
+
+    <article class="card">
+      <h2><span class="num">1</span> Responsable del Tratamiento</h2>
+      <p>
+        De conformidad con el Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), te informamos de que el responsable del tratamiento es:
+      </p>
+      <ul>
+        <li><strong>Desarrollador en Google Play:</strong> <span class="var" data-bind="dev">hrsource</span></li>
+        <li><strong>Titular:</strong> <span class="var" data-bind="owner">hrsource (José Manuel Reyes)</span></li>
+        <li><strong>Ubicación:</strong> <span class="var" data-bind="loc">Málaga, España</span></li>
+        <li><strong>Correo electrónico de privacidad:</strong> <span class="var" data-bind="email">privacidad@hrsource.es</span></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">2</span> Ámbito de Aplicación y Datos que Tratamos</h2>
+      <p>
+        Esta política es aplicable a todas las aplicaciones móviles publicadas por <strong class="var" data-bind="dev">hrsource</strong>. Nuestras aplicaciones están diseñadas bajo el principio de minimización de datos: solo tratan la información estrictamente necesaria para su funcionamiento.
+      </p>
+
+      <h3>a) Datos almacenados localmente en el dispositivo</h3>
+      <p>
+        Las preferencias de usuario, configuraciones, registros de actividad o progreso introducidos dentro de nuestras aplicaciones se almacenan de forma local en la memoria interna del dispositivo y no se envían a servidores externos propios de <span class="var" data-bind="dev">hrsource</span>.
+      </p>
+
+      <h3>b) Datos técnicos, de diagnóstico y rendimiento</h3>
+      <p>
+        A través de los servicios estándar de la plataforma Android y Google Play, pueden recopilarse de forma automática datos técnicos agregados o seudonimizados como el modelo de dispositivo, versión del sistema operativo, idioma, registros de fallos (<em>crash logs</em>) e información de rendimiento para garantizar la estabilidad y seguridad de las aplicaciones.
+      </p>
+
+      <h3>c) Publicidad e identificadores del dispositivo (Google AdMob)</h3>
+      <p>
+        En aquellas aplicaciones gratuitas de <strong class="var" data-bind="dev">hrsource</strong> que muestran anuncios, utilizamos <strong>Google AdMob</strong>. Este servicio puede recopilar y tratar el Identificador de publicidad de Android (AAID), dirección IP aproximada, interacciones con anuncios y datos de diagnóstico del dispositivo con fines de muestra de publicidad, limitación de frecuencia y prevención del fraude.
+      </p>
+
+      <h3>d) Permisos opcionales del dispositivo</h3>
+      <p>
+        Determinadas aplicaciones de <strong class="var" data-bind="dev">hrsource</strong> pueden solicitar permisos específicos (como notificaciones, acceso a archivos multimedia o ubicación aproximada/precisa) únicamente cuando son necesarios para ejecutar una funcionalidad solicitada de forma activa por el usuario. Nunca recopilamos datos sensibles ni ubicación en segundo plano sin consentimiento explícito.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">3</span> Finalidad y Base Jurídica del Tratamiento</h2>
+      <ul>
+        <li><strong>Prestación del servicio y funcionamiento técnico de la app:</strong> Ejecución de la relación contractual y condiciones de uso al instalar y utilizar la aplicación (art. 6.1.b RGPD).</li>
+        <li><strong>Mantenimiento, seguridad y corrección de errores:</strong> Interés legítimo del desarrollador en asegurar la estabilidad y calidad del software (art. 6.1.f RGPD).</li>
+        <li><strong>Publicidad y medición de anuncios (en apps con AdMob):</strong> Consentimiento del usuario gestionado mediante los avisos de privacidad correspondientes cuando sea exigible (art. 6.1.a RGPD) e interés legítimo para anuncios no personalizados y prevención de fraude.</li>
+        <li><strong>Atención de consultas de soporte:</strong> Consentimiento del usuario al contactar voluntariamente por correo electrónico (art. 6.1.a RGPD).</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">4</span> Servicios de Terceros y Transferencias Internacionales</h2>
+      <p>
+        <strong class="var" data-bind="dev">hrsource</strong> no vende, alquila ni cede datos personales a terceros. No obstante, nuestras aplicaciones integran servicios tecnológicos proporcionados por Google LLC necesarios para su distribución, analítica básica o monetización:
+      </p>
+      <ul>
+        <li><strong>Google Play Services:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a></li>
+        <li><strong>Google AdMob (en aplicaciones con publicidad):</strong> <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Cómo usa Google los datos de sitios o apps que utilizan sus servicios</a></li>
+      </ul>
+      <p>
+        Estos proveedores pueden realizar transferencias internacionales de datos bajo los mecanismos legales aprobados por la Comisión Europea, incluyendo el Marco de Privacidad de Datos UE-EE. UU. (<em>EU-U.S. Data Privacy Framework</em>) y Cláusulas Contractuales Tipo.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">5</span> Conservación y Seguridad de los Datos</h2>
+      <p>
+        Los datos guardados localmente permanecen en tu dispositivo hasta que borres los datos de la aplicación o la desinstales. Las comunicaciones enviadas por correo electrónico de soporte se conservarán únicamente durante el tiempo necesario para atender tu solicitud y cumplir con las obligaciones legales aplicables.
+      </p>
+      <p>
+        Todas las comunicaciones de red realizadas por nuestras aplicaciones y sus SDKs integrados emplean cifrado en tránsito mediante protocolos seguros <strong>HTTPS/TLS</strong>.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">6</span> Derechos de los Usuarios</h2>
+      <p>
+        Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad enviando una solicitud a <strong class="var" data-bind="email">privacidad@hrsource.es</strong>, indicando la aplicación sobre la que realizas la consulta.
+      </p>
+      <p>
+        Asimismo, puedes restablecer o eliminar el identificador de publicidad desde los ajustes de tu dispositivo Android (<em>Ajustes &gt; Privacidad &gt; Anuncios</em>) y presentar una reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (AEPD)</a> si consideras que el tratamiento no se ajusta a la normativa vigente.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2><span class="num">7</span> Privacidad de Menores y Cambios en esta Política</h2>
+      <p>
+        Salvo que se indique expresamente en la ficha de una aplicación concreta, las aplicaciones de <strong class="var" data-bind="dev">hrsource</strong> están dirigidas al público general y no recopilan de forma intencionada información personal de menores de 14 años (o de la edad mínima equivalente según la legislación de cada país). Si tienes conocimiento de que un menor nos ha facilitado datos personales, contáctanos para proceder a su eliminación inmediata.
+      </p>
+      <div class="notice">
+        Podremos actualizar esta Política de Privacidad para adaptarla a nuevas aplicaciones publicadas por <strong>hrsource</strong>, cambios técnicos o novedades normativas. Cualquier modificación será publicada en esta misma página indicando la fecha de última actualización.
+      </div>
+    </article>
+
+    <footer>
+      &copy; 2026 <span class="var" data-bind="dev">hrsource</span> — Todos los derechos reservados.
+    </footer>
+
+  </main>
+
+  <script>
+    function toggleConfig() {
+      document.getElementById('config-panel').classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function updateFields() {
+      const map = {
+        dev: document.getElementById('in-dev').value || 'hrsource',
+        owner: document.getElementById('in-owner').value || 'hrsource',
+        email: document.getElementById('in-email').value || 'privacidad@hrsource.es',
+        loc: document.getElementById('in-loc').value || 'España',
+        date: document.getElementById('in-date').value || '2026'
+      };
+
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.getAttribute('data-bind');
+        if (map[key]) el.textContent = map[key];
+      });
+
+      const appsRaw = document.getElementById('in-apps').value;
+      const badges = document.getElementById('apps-badges');
+      badges.innerHTML = '';
+      appsRaw.split(',').map(s => s.trim()).filter(Boolean).forEach(app => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = app;
+        badges.appendChild(span);
+      });
+    }
+
+    function copyPolicy() {
+      const content = document.getElementById('policy-content').innerText;
+      navigator.clipboard.writeText(content).then(() => {
+        alert('Texto de la Política de Privacidad copiado al portapapeles.');
+      });
+    }
+  </script>
+</body>
+</html>
